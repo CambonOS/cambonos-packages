@@ -13,6 +13,7 @@ sistema y del escritorio, e integración con los repositorios CambonOS.
 | [cambonos-gtk-theme](packages/cambonos-gtk-theme/README.md) | Temas GTK 3/4 y Xfwm4 con tres perfiles. |
 | [cambonos-fastfetch](packages/cambonos-fastfetch/README.md) | Perfil visual e integración de Fastfetch. |
 | [cambonos-shell-prompt](packages/cambonos-shell-prompt/README.md) | Prompt Starship para Bash, Zsh y Fish. |
+| [cambonos-upgrade](packages/cambonos-upgrade/README.md) | Actualizaciones automáticas diarias del sistema y paquetes AUR. |
 | [cambonos-zsh](packages/cambonos-zsh/README.md) | Configuración global e integraciones de Zsh. |
 | [cambonos-release](packages/cambonos-release/README.md) | Identidad y metadatos de la distribución. |
 | [cambonos-pacman](packages/cambonos-pacman/README.md) | Configuración de Pacman y repositorios CambonOS. |

@@ -1,0 +1,14 @@
+[Unit]
+Description=CambonOS Upgrade Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/cambonos-upgrade
+TimeoutStartSec=infinity
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cambonos-upgrade

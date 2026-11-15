@@ -69,6 +69,11 @@ REQUIRED_PAYLOADS = {
         "files/bash/cambonos-shell-prompt.bash",
         "files/fish/cambonos-shell-prompt.fish",
     ),
+    "cambonos-upgrade": (
+        "files/usr/bin/cambonos-upgrade",
+        "files/usr/lib/systemd/system/cambonos-upgrade.service",
+        "files/usr/lib/systemd/system/cambonos-upgrade.timer",
+    ),
     "cambonos-zsh": (
         "files/etc/skel/.zshrc", "files/zsh/conf.d/10-completion.zsh",
     ),
@@ -460,6 +465,40 @@ hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns
             ):
                 with self.subTest(image=image):
                     self.assertTrue((installed_theme / image).is_file())
+
+    def test_upgrade_package_enables_daily_timer_and_avoids_destructive_cleanup(self):
+        package = PACKAGES / "cambonos-upgrade"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            pkgdir = Path(temp_dir) / "pkg"
+            pkgdir.mkdir()
+            env = os.environ.copy()
+            env.update({"pkgdir": str(pkgdir), "startdir": str(package)})
+            subprocess.run(
+                ["bash", "-c", 'source "$startdir/PKGBUILD" && package'],
+                check=True,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+
+            timer = pkgdir / "usr/lib/systemd/system/cambonos-upgrade.timer"
+            activation = pkgdir / "usr/lib/systemd/system/timers.target.wants/cambonos-upgrade.timer"
+            service = pkgdir / "usr/lib/systemd/system/cambonos-upgrade.service"
+            updater = pkgdir / "usr/bin/cambonos-upgrade"
+            self.assertTrue(timer.is_file())
+            self.assertTrue(activation.is_symlink())
+            self.assertEqual(activation.resolve(), timer.resolve())
+            self.assertIn("OnCalendar=daily", timer.read_text(encoding="utf-8"))
+            self.assertIn("Persistent=true", timer.read_text(encoding="utf-8"))
+            self.assertIn("User=root", service.read_text(encoding="utf-8"))
+            self.assertIn("ExecStart=/usr/bin/cambonos-upgrade", service.read_text(encoding="utf-8"))
+
+            source = updater.read_text(encoding="utf-8")
+            self.assertNotIn("/var/lib/pacman/db.lck", source)
+            self.assertNotIn("-Qqdt", source)
+            self.assertIn("runuser -u updates", source)
+            self.assertNotIn("sudo ", source)
+            subprocess.run(["bash", "-n", str(updater)], check=True)
 
     def test_shell_prompt_configuration_is_valid_toml(self):
         package = PACKAGES / "cambonos-shell-prompt/files"

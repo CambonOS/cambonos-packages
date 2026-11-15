@@ -1,0 +1,27 @@
+#!/usr/bin/bash
+
+set -Eeuo pipefail
+
+fail() {
+	printf 'cambonos-upgrade: %s\n' "$1" >&2
+	exit 1
+}
+
+if ! nm-online --quiet; then
+	fail 'NetworkManager reports that the network is unavailable.'
+fi
+
+systemd-inhibit --what=shutdown --who='CambonOS Upgrade' --why='Updating system packages' \
+	pacman --noconfirm -Syu --needed archlinux-keyring linux linux-headers linux-firmware || \
+	fail 'The system package update failed.'
+
+systemd-inhibit --what=shutdown --who='CambonOS Upgrade' --why='Regenerating GRUB configuration' \
+	grub-mkconfig -o /boot/grub/grub.cfg || \
+	fail 'GRUB configuration could not be regenerated.'
+
+if command -v yay >/dev/null 2>&1; then
+	runuser -u updates -- env HOME=/home/.updates USER=updates LOGNAME=updates \
+		yay --noconfirm -Syu || fail 'The system or AUR package update failed.'
+else
+	printf 'cambonos-upgrade: yay is not installed; AUR packages were skipped.\n'
+fi

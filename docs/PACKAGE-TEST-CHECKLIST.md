@@ -171,6 +171,17 @@ visuales en una sesión real.
 - [x] La instalación o actualización ejecuta `pacman-key --populate cambonos` cuando el keyring local está inicializado.
 - [x] La actualización del paquete aplica el material de confianza vigente.
 
+## cambonos-upgrade
+
+- [ ] La instalación habilita el timer diario sin iniciar una actualización durante la transacción Pacman.
+- [ ] El servicio espera conectividad de red y actualiza los paquetes del sistema.
+- [ ] La regeneración de GRUB se completa después de actualizar el sistema.
+- [ ] Los paquetes AUR se actualizan cuando `yay` está instalado; sin `yay`, se actualizan los paquetes de repositorios.
+- [ ] El servicio se ejecuta como root y delega la actualización AUR a `updates` sin añadir reglas sudo.
+- [ ] Una transacción Pacman activa no se interrumpe ni se elimina su lock.
+- [ ] La actualización no elimina paquetes huérfanos automáticamente.
+- [ ] La retirada del paquete deshabilita el timer.
+
 ## cambonos-base
 
 - [x] La instalación de `cambonos-base` resuelve e instala sus siete dependencias CambonOS.
