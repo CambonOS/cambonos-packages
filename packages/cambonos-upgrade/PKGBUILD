@@ -9,7 +9,7 @@ depends=('bash' 'grub' 'networkmanager' 'pacman' 'systemd' 'util-linux')
 optdepends=('yay: update AUR packages')
 
 package() {
-  install -Dm644 "$startdir/../../LICENSE" \
+  install -Dm644 "$startdir/files/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm755 "$startdir/files/usr/bin/cambonos-upgrade" \
     "$pkgdir/usr/bin/cambonos-upgrade"
