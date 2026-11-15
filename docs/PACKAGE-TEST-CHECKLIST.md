@@ -189,6 +189,25 @@ visuales en una sesión real.
 - [x] La instalación o retirada del metapaquete no cambia la shell de inicio de sesión de usuarios existentes.
 - [x] `cambonos-grub` y `cambonos-plymouth` permanecen independientes.
 
+## cambonos-installer
+
+- [ ] `--help` muestra el uso sin activar la red, ejecutar Pacman ni iniciar la instalación.
+- [ ] En el live se activa NetworkManager, se comprueba el mirror geo de Arch y, tras cinco fallos, se ofrece `nmtui`; si falla la actualización del instalador, no continúa el flujo.
+- [ ] La pantalla de confirmación muestra las opciones elegidas y advierte que la instalación limpia elimina todas las particiones; cancelar no modifica el disco.
+- [ ] El nombre completo se conserva, el login se normaliza y valida, y la contraseña exige los requisitos indicados por el instalador.
+- [ ] La instalación limpia crea las particiones de arranque y raíz correctas en el disco seleccionado, tanto en BIOS como en UEFI.
+- [ ] El modo de espacio libre solo funciona con GPT y UEFI, usa el mayor espacio libre contiguo, conserva las particiones existentes y rechaza espacio insuficiente para la EFI y una raíz de al menos 24 GiB.
+- [ ] La opción CambonOS/XFCE instala `cambonos-xfce` desde el canal de destino y selecciona su sesión en LightDM; las opciones Cambon18 requieren `archie.sh` en el live.
+- [ ] El instalador detecta el hardware y configura los controladores correspondientes; instala `yay` y añade Optimus Manager solo para NVIDIA híbrida.
+- [ ] El hostname, usuario, swap y `fstab` quedan configurados en el sistema instalado; root queda bloqueado y la cuenta de mantenimiento no permite login interactivo.
+- [ ] La locale UTF-8, zona horaria y distribución de teclado seleccionadas se aplican al sistema instalado.
+- [ ] La política PAM de `wheel` y el drop-in de sudoers se aplican, y `visudo -c` valida la configuración.
+- [ ] SSH solo se instala y habilita cuando se selecciona; la regla de firewall para el puerto 22 coincide con esa elección.
+- [ ] `cambonos-upgrade` solo se instala cuando se acepta la opción de actualizaciones automáticas.
+- [ ] GRUB se instala para el modo de arranque elegido y el sistema instalado arranca correctamente en BIOS y UEFI.
+- [ ] En UEFI, la entrada CambonOS apunta a la partición EFI de la instalación actual y queda verificada; las entradas CambonOS obsoletas se sustituyen.
+- [ ] La sesión seleccionada está disponible tras el arranque; un fallo de instalación conserva el registro completo y desmonta el destino.
+
 ## cambonos-mkiso
 
 - [x] La comprobación de red live accede al mirror geo de Arch configurado para `[core]` y `[extra]`.
@@ -216,3 +235,4 @@ Registrar aquí, por paquete, el entorno real utilizado y la fecha de la última
 | `cambonos-lightdm` | VM (iso-install) | 12/11/2026 | — |
 | `cambonos-gtk-theme` | VM (iso-install) | 12/11/2026 | - |
 | `cambonos-mkiso` | VM (iso-install) | 12/11/2026 | - |
+| `cambonos-installer` | Pendiente | — | Sin verificación funcional registrada. |
